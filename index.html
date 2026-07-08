@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ============================================================
+       MASTER microsite — index.html (SPA Premium version code)
+       ============================================================ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#f5a0c0" />
+    <title>Happy Birthday Ayeshu ❤️</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        /* ── SPA Specific page view adjust overrides ── */
+        #hero {
+            min-height: 100dvh;
+            text-align: center;
+            padding: 85px 24px 70px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-badge {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold-deep);
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fade-up 0.8s 0.1s ease forwards;
+        }
+
+        .hero-title-wrap {
+            opacity: 0;
+            animation: fade-up 0.9s 0.25s ease forwards;
+        }
+
+        .hero-from {
+            margin-top: 14px;
+            font-size: clamp(0.85rem, 3.2vw, 0.95rem);
+            color: var(--text-mid);
+            font-weight: 300;
+            letter-spacing: 0.4px;
+            opacity: 0;
+            animation: fade-up 0.9s 0.45s ease forwards;
+        }
+
+        .photo-block {
+            margin: 36px 0;
+            opacity: 0;
+            animation: fade-up 1s 0.6s var(--ease-spring) forwards;
+        }
+
+        .photo-caption {
+            margin-top: 16px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.5rem, 6vw, 2rem);
+            color: var(--pink-deep);
+        }
+
+        .cta-wrap {
+            opacity: 0;
+            animation: fade-up 0.9s 0.85s ease forwards;
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .petal {
+            position: fixed;
+            bottom: -60px;
+            font-size: 22px;
+            animation: petal-rise linear infinite;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0;
+        }
+
+        @keyframes petal-rise {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.85;
+            }
+
+            90% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-fadein">
+
+    <!-- 1. Apple style loading screen with video preview -->
+    <div id="app-loading">
+        <div
+            style="text-align: center; width: min(340px, 90vw); display: flex; flex-direction: column; align-items: center;">
+            <h2 class="h-great" style="font-size: clamp(2rem, 8vw, 3rem); margin-bottom: 2px;">Ayeshu ✨</h2>
+            <p
+                style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 13.5px; color: var(--text-mid); margin-bottom: 14px;">
+                A Special Surprise Awaits You... 🌸
+            </p>
+
+            <!-- Video Box -->
+            <div class="video-loader-container">
+                <video id="loader-video" autoplay loop muted playsinline>
+                    <source src="v2_awv-0ba1e7e466035039.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                </video>
+                <button id="video-sound-toggle" aria-label="Toggle sound overlay">🔇</button>
+                <div id="video-play-hint">
+                    <span>Tap to Play Video ▷</span>
+                </div>
+            </div>
+
+            <!-- Begin button -->
+            <button id="begin-btn"
+                style="opacity: 0; pointer-events: none; transform: scale(0.9); transition: opacity 0.5s ease, transform 0.5s var(--ease-spring);"
+                class="btn-primary">
+                🎁 Tap to Begin
+            </button>
+        </div>
+    </div>
+
+    <!-- Page transition veil -->
+    <div id="page-veil"><span class="veil-icon">🎀</span></div>
+
+    <!-- Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="birthday-music.mp3" type="audio/mpeg" />
+    </audio>
+    <button id="music-btn" aria-label="Toggle music">🎵</button>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Gallery Lightbox -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button id="lb-close" aria-label="Close photo">✕</button>
+        <img id="lb-img" src="" alt="Memory photo" />
+    </div>
+
+
+    <!-- ==============================================
+         VIEW 1: WELCOME / HERO SECTION
+         ============================================== -->
+    <div id="view-welcome" class="view-section view-flex">
+        <section id="hero">
+            <!-- Aurora background -->
+            <div class="hero-bg"></div>
+            <!-- Particle sparkles -->
+            <canvas class="particle-canvas" id="p-canvas-welcome" aria-hidden="true"></canvas>
+
+            <div class="hero-content">
+                <p class="date-badge">✨ &nbsp; Your Special Day &nbsp; ✨</p>
+                <span class="badge reveal">🌸 A Magical Surprise Awaits 🌸</span>
+                <div class="hero-title-wrap">
+                    <h1 class="h-great">
+                        Happy Birthday,
+                        <span class="h-great-name">Ayeshu ❤️</span>
+                    </h1>
+                </div>
+                <p class="hero-from reveal delay-1">Today is all about you…</p>
+
+                <!-- Inside rotating ring -->
+                <div class="photo-block">
+                    <div class="photo-frame-wrap" id="photo-wrap">
+                        <div class="photo-spin-ring"></div>
+                        <div class="photo-inner">
+                            <img src="friend-photo.png" alt="Birthday girl" id="hero-photo"
+                                onerror="this.style.display='none'; document.getElementById('photo-ph').style.display='flex';" />
+                            <div id="photo-ph" class="photo-placeholder" style="display:none;">
+                                <span class="ph-icon">👸</span>
+                                <span>Add her photo</span>
+                                <span style="font-size:10px;opacity:0.7;">friend-photo.png</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="photo-caption">She is magic ✨</p>
+                </div>
+
+                <div class="cta-wrap">
+                    <button class="btn-primary" id="open-btn" aria-label="Open your birthday surprise">
+                        🎁 Tap to Open Your Surprise
+                    </button>
+                </div>
+            </div>
+            <div class="scroll-hint" aria-hidden="true">↓</div>
+        </section>
+    </div>
+
+    <!-- ==============================================
+         VIEW 1.5 (NEW): BEAUTIFUL ANIMATED APOLOGY LETTER
+         ============================================== -->
+    <div id="view-apology" class="view-section view-flex"
+        style="background: linear-gradient(135deg, #1f112e 0%, #45244f 40%, #7d496c 75%, #a67285 100%);">
+        <section id="apology-page">
+            <div class="light-rays"></div>
+            <div class="clouds-wrap" aria-hidden="true">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+            <canvas class="particle-canvas" id="p-canvas-apology" aria-hidden="true"></canvas>
+
+            <div class="apology-content">
+                <span class="badge reveal">💖 A Small Message From My Heart 💖</span>
+
+                <div class="apology-card-container">
+                    <span class="card-orbit-heart" style="left: -12px; top: 10%; animation-delay: 0s;">💖</span>
+                    <span class="card-orbit-heart" style="right: -15px; top: 30%; animation-delay: 2.5s;">💕</span>
+                    <span class="card-orbit-heart" style="left: -20px; bottom: 20%; animation-delay: 4.5s;">❤️</span>
+                    <span class="card-orbit-heart" style="right: -10px; bottom: 5%; animation-delay: 1.5s;">💝</span>
+
+                    <div class="glass-card apology-card" id="apology-card">
+                        <div id="apology-text" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="apology-reveal" id="apology-cta-wrap" style="margin-top: 28px;">
+                    <button class="btn-primary btn-gold" id="apology-continue-btn" aria-label="Continue to surprise">
+                        Continue &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==============================================
+         VIEW 2: SURPRISE / GIFT BOX
+         ============================================== -->
+    <div id="view-surprise" class="view-section view-flex"
+        style="background: linear-gradient(160deg, #f3e8ff 0%, #fce4ec 50%, #fff9e6 100%);">
+        <section id="surprise-page">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <canvas class="particle-canvas" id="p-canvas-surprise" aria-hidden="true"></canvas>
+
+            <div class="surprise-content">
+                <span class="badge reveal">💜 Just For You 💜</span>
+                <h1 class="surprise-no reveal delay-1">Surprise No. 1 ✨</h1>
+                <p class="surprise-sub reveal delay-2">
+                    You are not just special —<br />you are unforgettable.
+                </p>
+                <p class="gift-hint reveal delay-3">👇 Tap the gift to open it</p>
+
+                <!-- Gift Box Area -->
+                <div class="gift-area reveal-scale delay-3">
+                    <div class="gift-sparkles">
+                        <span class="gsp" style="top:0;left:10%;--gsp-dur:2.2s">✨</span>
+                        <span class="gsp" style="top:10%;right:5%;--gsp-dur:2.9s">⭐</span>
+                        <span class="gsp" style="bottom:5%;left:0%;--gsp-dur:3.4s">💫</span>
+                        <span class="gsp" style="bottom:0%;right:12%;--gsp-dur:2.6s">✨</span>
+                        <span class="gsp" style="top:40%;left:-4%;--gsp-dur:3.1s">🌟</span>
+                        <span class="gsp" style="top:35%;right:0%;--gsp-dur:2.5s">✨</span>
+                    </div>
+                    <div class="gift-wrap" id="gift-wrap" role="button" tabindex="0" aria-label="Open the gift">
+                        <div class="gift-box" id="gift-box">
+                            <div class="gift-bow-l"></div>
+                            <div class="gift-bow-r"></div>
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-bouquet" id="gift-bouquet">💐</div>
+                            <div class="gift-box-lid"></div>
+                            <div class="gift-box-body"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reveal Envelope -->
+                <div class="glass-card shimmer reveal-card surprise-reveal" id="reveal-card" aria-live="polite">
+                    <span class="reveal-card-icon">❤️</span>
+                    <p class="reveal-card-text">
+                        "Your smile is the kind of magic<br />
+                        that makes the whole world brighter."
+                    </p>
+                </div>
+                <p class="nav-hint surprise-reveal" id="nav-hint">Ready for more? ↓</p>
+                <div class="surprise-reveal" id="cta-wrap">
+                    <button class="btn-primary btn-gold" id="next-btn" aria-label="Continue to memories">
+                        Continue to Memories 📸
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- ==============================================
+         VIEW 3: BEAUTIFUL 3D COVERFLOW GALLERY
+         ============================================== -->
+    <div id="view-memories" class="view-section"
+        style="background: linear-gradient(155deg, #fff0f8 0%, #f3e8ff 50%, #fff9e6 100%);">
+        <section id="mem-page">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <canvas class="particle-canvas" id="p-canvas-memories" aria-hidden="true"></canvas>
+
+            <div class="mem-content">
+                <div class="mem-title-wrap">
+                    <span class="badge reveal">🌸 Our Beautiful Chapter 🌸</span>
+                    <h1 class="h-great reveal delay-1" style="margin-top:12px;">
+                        <span class="star-deco">⭐</span>
+                        Beautiful Memories
+                        <span class="star-deco">⭐</span>
+                    </h1>
+                    <p class="h-playfair reveal delay-2"
+                        style="font-size:clamp(1rem,4vw,1.3rem);color:var(--text-mid);font-style:italic;margin-top:8px;">
+                        With You …
+                    </p>
+                </div>
+
+                <!-- Responsive Gallery Grid -->
+                <div class="gallery-grid reveal delay-2">
+                    <!-- Card 1 -->
+                    <div class="gallery-card" data-photo="photo1.png" role="button" aria-label="Open photo: Your Smile">
+                        <img src="photo1.png" alt="Your Smile"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="gallery-ph gph-1" style="display:none;">
+                            <span class="ph-ico">😊</span>
+                            <span>Your Smile</span>
+                            <span style="font-size:9px;opacity:0.6;">photo1.png</span>
+                        </div>
+                        <div class="gallery-card-label">Your Smile ✨</div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="gallery-card" data-photo="photo2.png" role="button"
+                        aria-label="Open photo: Our Best Moment">
+                        <img src="photo2.png" alt="Our Best Moment"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="gallery-ph gph-2" style="display:none;">
+                            <span class="ph-ico">💕</span>
+                            <span>Our Best Moment</span>
+                            <span style="font-size:9px;opacity:0.6;">photo2.png</span>
+                        </div>
+                        <div class="gallery-card-label">Our Best Moment 💕</div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="gallery-card" data-photo="photo3.png" role="button"
+                        aria-label="Open photo: Forever Special">
+                        <img src="photo3.png" alt="Forever Special"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="gallery-ph gph-3" style="display:none;">
+                            <span class="ph-ico">🌸</span>
+                            <span>Forever Special</span>
+                            <span style="font-size:9px;opacity:0.6;">photo3.png</span>
+                        </div>
+                        <div class="gallery-card-label">Forever Special 🌸</div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="gallery-card" data-photo="photo4.png" role="button"
+                        aria-label="Open photo: A Beautiful Memory">
+                        <img src="photo4.png" alt="A Beautiful Memory"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="gallery-ph gph-4" style="display:none;">
+                            <span class="ph-ico">🌟</span>
+                            <span>A Beautiful Memory</span>
+                            <span style="font-size:9px;opacity:0.6;">photo4.png</span>
+                        </div>
+                        <div class="gallery-card-label">A Beautiful Memory 🌟</div>
+                    </div>
+                </div>
+
+                <div class="sparkle-row reveal delay-3">
+                    <span>✨</span><span>💖</span><span>🌸</span><span>💖</span><span>✨</span>
+                </div>
+
+                <div class="mem-cta reveal delay-4" style="margin-top: 36px;">
+                    <p class="mem-cta-label">The most magical part is still waiting… 💌</p>
+                    <button class="btn-primary" id="final-btn" aria-label="Open final surprise">
+                        Continue 📸
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==============================================
+         VIEW 3.5 (NEW): BEAUTIFUL SHAYARI PAGE
+         ============================================== -->
+    <div id="view-shayari" class="view-section view-flex"
+        style="background: linear-gradient(160deg, #0b0518 0%, #150a2b 50%, #241147 100%);">
+        <section id="shayari-page">
+            <div class="shayari-moon-glow"></div>
+            <div class="shayari-aurora"></div>
+            <canvas class="particle-canvas" id="p-canvas-shayari" aria-hidden="true"></canvas>
+
+            <div class="shayari-content">
+                <span class="badge reveal">✨ Just For You ✨</span>
+
+                <div class="shayari-card-container">
+                    <span class="shayari-star-blink" style="left: 10%; top: 15%; animation-delay: 0s;">⭐</span>
+                    <span class="shayari-star-blink" style="right: 15%; top: 20%; animation-delay: 1.5s;">✨</span>
+                    <span class="shayari-star-blink" style="left: 20%; bottom: 10%; animation-delay: 3s;">⭐</span>
+                    <span class="shayari-star-blink" style="right: 5%; bottom: 25%; animation-delay: 0.8s;">✨</span>
+
+                    <div class="glass-card shayari-card" id="shayari-card">
+                        <div class="shayari-card-header">
+                            <span class="shayari-ornament">— ✦ —</span>
+                            <p class="shayari-card-title">Tumhare Liye...</p>
+                            <span class="shayari-ornament">— ✦ —</span>
+                        </div>
+                        <div id="shayari-text" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="shayari-reveal" id="shayari-cta-wrap" style="margin-top: 28px;">
+                    <button class="btn-primary btn-gold" id="shayari-continue-btn"
+                        aria-label="Continue to final letter">
+                        Open Final Surprise 💌
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==============================================
+         VIEW 4: FINAL MOONLIGHT W/ TYPEWRITER
+         ============================================== -->
+    <div id="view-letter" class="view-section"
+        style="background: linear-gradient(155deg, #10041c 0%, #301344 50%, #1a082c 100%);">
+        <section id="letter-page">
+            <!-- Moon & particles -->
+            <div class="moon-glow"></div>
+            <canvas class="particle-canvas" id="p-canvas-letter" aria-hidden="true"></canvas>
+
+            <div class="letter-page-content" style="color: rgba(255,255,255,0.9);">
+                <span class="envelope-icon" style="text-shadow: 0 0 15px rgba(232,83,138,0.8);"
+                    aria-hidden="true">💌</span>
+                <h1 class="letter-page-title"
+                    style="background: linear-gradient(135deg, #fff, var(--pink), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                    A Letter From The Heart ❤️</h1>
+                <p class="letter-page-sub" style="color: rgba(255,255,255,0.65);">Just for you — read every word slowly…
+                    🌸</p>
+
+                <!-- Letter Card -->
+                <div class="glass-card letter-card" id="letter-card"
+                    style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); box-shadow: 0 10px 40px rgba(0,0,0,0.40); color: rgba(255,255,255,0.92); transition: opacity 0.8s ease, transform 0.8s ease;">
+                    <span class="letter-greeting" id="greeting-line"
+                        style="background: linear-gradient(90deg, #fff, var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size:clamp(1.9rem, 7vw, 2.7rem);"></span>
+                    <div id="typed-letter"
+                        style="color: rgba(255, 255, 255, 0.88); text-shadow: 0 1px 2px rgba(0,0,0,0.5);"
+                        aria-live="polite"></div>
+                    <span class="letter-sig" id="letter-sig" style="color: var(--pink);">Made with love, just for you
+                        ❤️</span>
+                    <span class="letter-seal" id="letter-seal">💝</span>
+
+                    <!-- Tap for magic event button -->
+                    <div class="magic-btn-wrap" id="magic-btn-wrap"
+                        style="margin-top: 24px; display: none; opacity: 0; transform: scale(0.92); transition: opacity 0.5s ease, transform 0.5s var(--ease-spring); text-align: center;">
+                        <button class="btn-primary btn-gold" id="magic-reveal-btn"
+                            style="padding: 12px 28px; font-size: 15px; border-radius: 20px;">
+                            ✨ Click for Magic ✨
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Special Popup Card (Revealed after text typing finishes) -->
+                <div class="glass-card special-popup-card" id="special-popup-card" style="display: none;">
+                    <div class="popup-emoji">✨🎂✨</div>
+                    <p class="popup-text">Happy birthday Ayesha always be happy and thank you for being with me ❤️</p>
+                </div>
+
+                <p class="finale-phrase" id="finale-phrase"
+                    style="background: linear-gradient(135deg, #fff, var(--pink), var(--gold-deep)); -webkit-background-clip: text; background-clip: text;">
+                    ❤️ Happy Birthday Once Again ❤️</p>
+
+                <div class="replay-wrap" id="replay-wrap">
+                    <button class="btn-primary btn-gold" id="replay-btn"
+                        aria-label="Replay the surprise from the beginning">
+                        🔁 Replay Surprise
+                    </button>
+                </div>
+                <p class="made-with-love" id="made-love" style="color: rgba(255,255,255,0.5);">
+                    <span>Made with love,</span> just for you 💫
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        /* ── Typewriter Text Settings ── */
+        const GREETING = 'My Dear Princess,';
+        const LETTER_BODY =
+            `Happy Birthday to the most beautiful and special soul.
+
+On this special day, I just want to remind you how amazing you are. Your smile, your kindness, your presence, and the way you make people feel happy is truly precious.
+
+You deserve all the happiness, love, success, and peace in this world. May your life always be filled with beautiful moments, big dreams, endless smiles, and people who truly value you Thank you for being my friend i am very thankful to god for giving me such a friend like you i will always be there for you no matter what.
+
+I hope this birthday brings you closer to everything your heart has ever wished for.
+
+You are special.
+You are beautiful.
+You are unforgettable.
+
+Happy Birthday once again ❤️`;
+
+        /* ── Initializations ── */
+        initLoadingScreen();
+        initMusic();
+        initReveal();
+        addOrbitHearts('#photo-wrap');
+        initLightbox();
+
+        /* Ambient floating hearts & rose petals spawner loop */
+        setInterval(() => {
+            const activeSec = document.querySelector('.view-section.view-active');
+            if (activeSec) {
+                // Double rates inside final romantic views 
+                const rate = (activeSec.id === 'view-letter' || activeSec.id === 'view-apology' || activeSec.id === 'view-shayari') ? 2 : 1;
+                spawnHearts(rate, 0);
+            }
+        }, 2200);
+
+        /* ── Spawning beautiful butterflies intermittently ── */
+        setInterval(() => {
+            if (loadingDone && currentSectionId !== 'view-letter' && currentSectionId !== 'view-apology' && currentSectionId !== 'view-shayari') {
+                spawnButterfly();
+            }
+        }, 5500);
+
+        /* ── Rate Limited Mouse/Touch sparkles glow trail handler ── */
+        document.addEventListener('mousemove', (e) => {
+            if (loadingDone) spawnTrailParticle(e.clientX, e.clientY);
+        });
+        document.addEventListener('touchmove', (e) => {
+            if (loadingDone && e.touches.length > 0) {
+                spawnTrailParticle(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        /* ── Welcome CTA Button click ── */
+        document.getElementById('open-btn').addEventListener('click', () => {
+            launchConfetti(55, true);
+            spawnHearts(10, 60);
+            setTimeout(() => navigateTo('view-apology'), 500);
+        });
+
+        /* ── Apology Page Continue Click ── */
+        document.getElementById('apology-continue-btn').addEventListener('click', () => {
+            if (typeof changeTrack === 'function') {
+                changeTrack('Lofi-Love.mp3');
+            }
+            spawnHearts(6, 60);
+            setTimeout(() => navigateTo('view-surprise'), 450);
+        });
+
+        /* ── Magic Button Reveal Click ── */
+        document.getElementById('magic-reveal-btn').addEventListener('click', () => {
+            const letterCard = document.getElementById('letter-card');
+            const popupCard = document.getElementById('special-popup-card');
+
+            // Hide magic button wrap
+            const btnWrap = document.getElementById('magic-btn-wrap');
+            if (btnWrap) {
+                btnWrap.style.opacity = '0';
+                btnWrap.style.transform = 'scale(0.92)';
+                setTimeout(() => { btnWrap.style.display = 'none'; }, 400);
+            }
+
+            // Transition letter card out
+            if (letterCard) {
+                letterCard.style.opacity = '0';
+                letterCard.style.transform = 'translateY(-15px) scale(0.96)';
+            }
+
+            // Transition popup card in
+            setTimeout(() => {
+                if (letterCard) letterCard.style.display = 'none';
+
+                if (popupCard) {
+                    popupCard.style.display = 'block';
+                    popupCard.offsetHeight; // reflow
+                    popupCard.classList.add('show');
+                }
+
+                // Play Cracker burning effects
+                if (typeof startCrackers === 'function') {
+                    startCrackers();
+                }
+
+                launchConfetti(110, true);
+                spawnHearts(12, 80);
+            }, 800);
+
+            // Sequentially show final text/phrase and replay actions
+            setTimeout(() => {
+                document.getElementById('finale-phrase').classList.add('show');
+            }, 1800);
+            setTimeout(() => {
+                document.getElementById('replay-wrap').classList.add('show');
+                document.getElementById('made-love').classList.add('show');
+            }, 2500);
+        });
+
+        /* ── Surprise Section Interaction (Gift Tap & Popping Roses & Celebrations) ── */
+        let giftOpened = false;
+
+        function openGiftBox(e) {
+            if (giftOpened) return;
+            giftOpened = true;
+
+            const box = document.getElementById('gift-box');
+            box.classList.add('opened');
+
+            // Find center coords of the gift box to pop roses from it
+            const rect = document.getElementById('gift-wrap').getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top + rect.height / 2;
+
+            /* 1. Pop Roses immediately! */
+            spawnPoppingRoses(32, startX, startY);
+
+            /* 2. Burst Confetti + Hearts rain */
+            setTimeout(() => {
+                launchConfetti(220, false);
+                spawnHearts(16, 80);
+            }, 250);
+
+            /* 3. Reveal message card overlays */
+            setTimeout(() => {
+                document.getElementById('reveal-card').classList.add('show');
+                document.getElementById('nav-hint').classList.add('show');
+                document.getElementById('cta-wrap').classList.add('show');
+            }, 650);
+        }
+
+        document.getElementById('gift-wrap').addEventListener('click', openGiftBox);
+        document.getElementById('gift-wrap').addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') openGiftBox(e);
+        });
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            spawnHearts(6, 60);
+            setTimeout(() => navigateTo('view-memories'), 450);
+        });
+
+        /* ── Memories Page Navigation Click ── */
+        document.getElementById('final-btn').addEventListener('click', () => {
+            launchConfetti(60, true);
+            spawnHearts(8, 70);
+            setTimeout(() => navigateTo('view-shayari'), 500);
+        });
+
+        /* ── Shayari Page Continue Click ── */
+        document.getElementById('shayari-continue-btn').addEventListener('click', () => {
+            launchConfetti(65, true);
+            spawnHearts(8, 70);
+            setTimeout(() => navigateTo('view-letter'), 500);
+        });
+
+        /* ── Apology Letter Writer ── */
+        function runApologyFlow() {
+            const paras = [
+                "I'm really sorry, Ayeshu.",
+                "I know that because of me you had to go through things you never deserved.",
+                "Maybe I couldn't become the good and trustworthy friend you expected.",
+                "But one thing I want you to know is that I never intentionally wanted to hurt you.",
+                "These days my life has become so complicated that sometimes even I don't understand what I'm doing.",
+                "That is never an excuse for making someone feel bad.",
+                "If I made you sad, disappointed, or hurt you in any way...",
+                "I am truly sorry.",
+                "You deserve respect, happiness, and genuine people around you.",
+                "I only hope that one day you'll forgive me.",
+                "No matter what happens...",
+                "I will always wish the very best for you.",
+                "Happy Birthday once again.",
+                "❤️"
+            ];
+
+            const container = document.getElementById('apology-text');
+            const continueBtn = document.getElementById('apology-continue-btn');
+            const continueBtnWrap = document.getElementById('apology-cta-wrap');
+            if (!container || !continueBtn) return;
+
+            container.innerHTML = '';
+            continueBtn.classList.remove('show');
+            if (continueBtnWrap) continueBtnWrap.classList.remove('show');
+
+            let currentParaIndex = 0;
+
+            function typeNextPara() {
+                if (currentSectionId !== 'view-apology') return;
+
+                if (currentParaIndex >= paras.length) {
+                    setTimeout(() => {
+                        if (continueBtnWrap) continueBtnWrap.classList.add('show');
+                        continueBtn.classList.add('show');
+                        launchConfetti(45, true);
+                        spawnHearts(8, 80);
+                    }, 800);
+                    return;
+                }
+
+                const paraText = paras[currentParaIndex];
+                const paraEl = document.createElement('p');
+                paraEl.className = 'apology-para';
+                if (paraText === '❤️') {
+                    paraEl.classList.add('apology-heart');
+                } else if (paraText === 'I am truly sorry.') {
+                    paraEl.classList.add('sorry-glow');
+                }
+
+                container.appendChild(paraEl);
+
+                const cardNode = document.getElementById('apology-card');
+                if (cardNode) {
+                    cardNode.scrollTo({
+                        top: cardNode.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                }
+
+                let charIndex = 0;
+                paraEl.classList.add('typing');
+
+                function typeChar() {
+                    if (currentSectionId !== 'view-apology') return;
+
+                    if (charIndex < paraText.length) {
+                        paraEl.textContent += paraText.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(typeChar, 30);
+                    } else {
+                        paraEl.classList.remove('typing');
+                        paraEl.classList.add('visible');
+                        currentParaIndex++;
+                        setTimeout(typeNextPara, 700);
+                    }
+                }
+                typeChar();
+            }
+
+            setTimeout(typeNextPara, 500);
+        }
+
+        /* ── Shayari Writer ── */
+        function runShayariFlow() {
+            const lines = [
+                "Chaand kahu toh sharma jaaogi,",
+                "Phool kahu toh mehak jaaogi,",
+                "Khawaab kahu toh aankhon mein bas jaaogi,",
+                "Dua kahu toh dil se nikal jaaogi...",
+                "<br>",
+                "Chalo... tumhara naam sukoon rakh dun,",
+                "Jab bhi yaad aaogi,",
+                "Muskuraahat de jaaogi. ❤️"
+            ];
+
+            const container = document.getElementById('shayari-text');
+            const continueBtn = document.getElementById('shayari-continue-btn');
+            const continueBtnWrapS = document.getElementById('shayari-cta-wrap');
+            if (!container || !continueBtn) return;
+
+            container.innerHTML = '';
+            continueBtn.classList.remove('show');
+            if (continueBtnWrapS) continueBtnWrapS.classList.remove('show');
+
+            let currentLineIndex = 0;
+
+            function typeNextLine() {
+                if (currentSectionId !== 'view-shayari') return;
+
+                if (currentLineIndex >= lines.length) {
+                    setTimeout(() => {
+                        if (continueBtnWrapS) continueBtnWrapS.classList.add('show');
+                        continueBtn.classList.add('show');
+                        launchConfetti(45, true);
+                        spawnHearts(8, 80);
+                    }, 800);
+                    return;
+                }
+
+                const lineText = lines[currentLineIndex];
+
+                if (lineText === "<br>") {
+                    const br = document.createElement('br');
+                    container.appendChild(br);
+                    currentLineIndex++;
+                    setTimeout(typeNextLine, 300);
+                    return;
+                }
+
+                const lineEl = document.createElement('p');
+                lineEl.className = 'shayari-line';
+                if (lineText.includes('❤️')) {
+                    lineEl.classList.add('shayari-highlight');
+                } else if (lineText.includes('sukoon') || lineText.includes('Muskuraahat')) {
+                    lineEl.classList.add('shayari-highlight');
+                }
+
+                container.appendChild(lineEl);
+
+                const cardNode = document.getElementById('shayari-card');
+                if (cardNode) {
+                    cardNode.scrollTo({
+                        top: cardNode.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                }
+
+                let charIndex = 0;
+                lineEl.classList.add('typing');
+
+                function typeChar() {
+                    if (currentSectionId !== 'view-shayari') return;
+
+                    if (charIndex < lineText.length) {
+                        lineEl.textContent += lineText.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(typeChar, 35);
+                    } else {
+                        lineEl.classList.remove('typing');
+                        lineEl.classList.add('visible');
+                        currentLineIndex++;
+                        setTimeout(typeNextLine, 800);
+                    }
+                }
+                typeChar();
+            }
+
+            setTimeout(typeNextLine, 500);
+        }
+
+        /* ── Letter Page Typewriter & Replay Flow ── */
+        function runTypewriterFlow() {
+            const greetEl = document.getElementById('greeting-line');
+            const letterEl = document.getElementById('typed-letter');
+
+            // Reset visibility states
+            const letterCard = document.getElementById('letter-card');
+            const popupCard = document.getElementById('special-popup-card');
+            const btnWrap = document.getElementById('magic-btn-wrap');
+            if (letterCard) {
+                letterCard.style.display = 'block';
+                letterCard.style.opacity = '1';
+                letterCard.style.transform = '';
+            }
+            if (popupCard) {
+                popupCard.style.display = 'none';
+                popupCard.classList.remove('show');
+            }
+            if (btnWrap) {
+                btnWrap.style.display = 'none';
+                btnWrap.style.opacity = '0';
+                btnWrap.style.transform = 'scale(0.92)';
+            }
+            if (typeof stopCrackers === 'function') {
+                stopCrackers();
+            }
+
+            document.getElementById('letter-sig').classList.remove('show');
+            document.getElementById('letter-seal').classList.remove('show');
+            document.getElementById('finale-phrase').classList.remove('show');
+            document.getElementById('replay-wrap').classList.remove('show');
+            document.getElementById('made-love').classList.remove('show');
+
+            letterEl.textContent = '';
+            greetEl.textContent = '';
+
+            let gi = 0;
+            const greetInterval = setInterval(() => {
+                if (currentSectionId !== 'view-letter') {
+                    clearInterval(greetInterval);
+                    return;
+                }
+                if (gi < GREETING.length) {
+                    greetEl.textContent += GREETING.charAt(gi++);
+                } else {
+                    clearInterval(greetInterval);
+                    setTimeout(() => {
+                        typeWriter('typed-letter', LETTER_BODY, 28, () => {
+                            // Show signature items sequentially
+                            setTimeout(() => {
+                                document.getElementById('letter-sig').classList.add('show');
+                                document.getElementById('letter-seal').classList.add('show');
+                            }, 200);
+
+                            // Reveal the interactive magic button after user reads the letter
+                            setTimeout(() => {
+                                if (btnWrap) {
+                                    btnWrap.style.display = 'block';
+                                    btnWrap.offsetHeight; // reflow
+                                    btnWrap.style.opacity = '1';
+                                    btnWrap.style.transform = 'scale(1)';
+                                }
+                            }, 1000);
+                        });
+                    }, 400);
+                }
+            }, 55);
+        }
+
+        // Replay Button Click
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            giftOpened = false; // Reset gift box state
+            if (typeof stopCrackers === 'function') {
+                stopCrackers();
+            }
+            if (typeof changeTrack === 'function') {
+                changeTrack('birthday-music.mp3');
+            }
+
+            const letterCard = document.getElementById('letter-card');
+            const popupCard = document.getElementById('special-popup-card');
+            if (letterCard) {
+                letterCard.style.display = 'block';
+                letterCard.style.opacity = '1';
+                letterCard.style.transform = '';
+            }
+            if (popupCard) {
+                popupCard.style.display = 'none';
+                popupCard.classList.remove('show');
+            }
+
+            launchConfetti(70, true);
+            spawnHearts(10, 60);
+            setTimeout(() => navigateTo('view-welcome'), 500);
+        });
+    </script>
+</body>
+
+</html>
